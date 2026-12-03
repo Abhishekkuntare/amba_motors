@@ -4,7 +4,7 @@ import { cloneElement, isValidElement, useEffect, useRef, useState, type ReactNo
 import Image from 'next/image'
 import { jsPDF } from 'jspdf'
 import { CarDoctor } from '@/components/car-doctor'
-import { celebrateDiwali, DiwaliAtmosphere } from '@/components/diwali-atmosphere'
+import { celebrateChristmas, ChristmasAtmosphere } from '@/components/christmas-atmosphere'
 import {
   ArrowRight,
   Asterisk,
@@ -21,16 +21,19 @@ import {
   Navigation,
   Upload,
   Crosshair,
+  Gift,
   Globe2,
   MapPin,
   Menu,
   MessageCircle,
   Phone,
   ShieldCheck,
+  Snowflake,
   Sparkles,
   Star,
   Wrench,
   X,
+  TreePine,
   Zap,
 } from 'lucide-react'
 
@@ -53,9 +56,9 @@ const phone = '+919823028110'
 const languages = { en: 'English', hi: 'हिन्दी', mr: 'मराठी' } as const
 type Language = keyof typeof languages
 const copy = {
-  en: { services: 'Services', about: 'About', diagnose: 'Diagnose', why: 'Why Amba', gallery: 'Gallery', contact: 'Contact', call: 'Call now', heroLabel: 'Diwali special · A brighter journey ahead', heroTitle: 'Car Service & Repair', heroTitleAccent: 'in Amravati.', heroText: 'Looking for a car garage in Amravati? Amba Motors on Badnera Road offers car servicing, diagnostics, brake and AC repair, wheel alignment, denting and painting.', book: 'Book via WhatsApp', explore: 'Explore services', proof: 'Proof you can', proofAccent: 'count on.', proofText: 'Every job is backed by hands-on experience, careful inspection and a commitment to doing the work right the first time.', bookService: 'Book a service', ask: 'Ask on WhatsApp', vehicles: 'Vehicles serviced', issues: 'Issues resolved', models: 'Car models serviced', years: 'Years experience', what: 'What we do', one: 'One workshop.', every: 'Every solution.', aboutLabel: 'Meet the founder', meet: 'Meet us for your next service' },
-  hi: { services: 'सेवाएँ', about: 'हमारे बारे में', diagnose: 'जाँच', why: 'अम्बा क्यों', gallery: 'गैलरी', contact: 'संपर्क', call: 'कॉल करें', heroLabel: 'दिवाली विशेष · रोशन हो आपका सफ़र', heroTitle: 'कार सर्विस और रिपेयर', heroTitleAccent: 'अमरावती में।', heroText: 'अमरावती में कार गैराज ढूँढ़ रहे हैं? अम्बा मोटर्स, बडनेरा रोड पर कार सर्विसिंग, डायग्नोस्टिक्स, ब्रेक और एसी रिपेयर, व्हील अलाइनमेंट, डेंटिंग और पेंटिंग की सुविधा।', book: 'व्हाट्सऐप पर बुक करें', explore: 'सेवाएँ देखें', proof: 'भरोसे का', proofAccent: 'प्रमाण।', proofText: 'हर काम अनुभव, सावधानी से जाँच और पहली बार में सही काम करने की प्रतिबद्धता के साथ किया जाता है।', bookService: 'सर्विस बुक करें', ask: 'व्हाट्सऐप पूछें', vehicles: 'सर्विस की गई कारें', issues: 'हल की गई समस्याएँ', models: 'सर्विस किए गए मॉडल', years: 'वर्षों का अनुभव', what: 'हम क्या करते हैं', one: 'एक वर्कशॉप।', every: 'हर समाधान।', aboutLabel: 'संस्थापक से मिलिए', meet: 'अगली सर्विस के लिए मिलिए' },
-  mr: { services: 'सेवा', about: 'आमच्याबद्दल', diagnose: 'तपासणी', why: 'अम्बा का?', gallery: 'गॅलरी', contact: 'संपर्क', call: 'कॉल करा', heroLabel: 'दिवाळी विशेष · उजळू द्या तुमचा प्रवास', heroTitle: 'कार सर्व्हिस आणि रिपेअर', heroTitleAccent: 'अमरावतीमध्ये.', heroText: 'अमरावतीमध्ये कार गॅरेज शोधत आहात? अम्बा मोटर्स, बडनेरा रोड येथे कार सर्व्हिसिंग, डायग्नोस्टिक्स, ब्रेक व एसी रिपेअर, व्हील अलाइनमेंट, डेंटिंग आणि पेंटिंग.', book: 'व्हॉट्सॲपवर बुक करा', explore: 'सेवा पहा', proof: 'विश्वासाचा', proofAccent: 'पुरावा.', proofText: 'प्रत्येक काम अनुभव, काळजीपूर्वक तपासणी आणि पहिल्याच वेळी योग्य काम करण्याच्या वचनबद्धतेने केले जाते.', bookService: 'सेवा बुक करा', ask: 'व्हॉट्सॲप विचारा', vehicles: 'सर्व्हिस केलेल्या कार', issues: 'सोडवलेल्या समस्या', models: 'सर्व्हिस केलेले मॉडेल', years: 'वर्षांचा अनुभव', what: 'आम्ही काय करतो', one: 'एक वर्कशॉप.', every: 'प्रत्येक उपाय.', aboutLabel: 'संस्थापकाला भेटा', meet: 'पुढील सर्व्हिससाठी भेटा' },
+  en: { services: 'Services', about: 'About', diagnose: 'Diagnose', why: 'Why Amba', gallery: 'Gallery', contact: 'Contact', call: 'Call now', heroLabel: 'Christmas special · A brighter journey ahead', heroTitle: 'Car Service & Repair', heroTitleAccent: 'in Amravati.', heroText: 'Looking for a car garage in Amravati? Amba Motors on Badnera Road offers car servicing, diagnostics, brake and AC repair, wheel alignment, denting and painting.', book: 'Book via WhatsApp', explore: 'Explore services', proof: 'Proof you can', proofAccent: 'count on.', proofText: 'Every job is backed by hands-on experience, careful inspection and a commitment to doing the work right the first time.', bookService: 'Book a service', ask: 'Ask on WhatsApp', vehicles: 'Vehicles serviced', issues: 'Issues resolved', models: 'Car models serviced', years: 'Years experience', what: 'What we do', one: 'One workshop.', every: 'Every solution.', aboutLabel: 'Meet the founder', meet: 'Meet us for your next service' },
+  hi: { services: 'सेवाएँ', about: 'हमारे बारे में', diagnose: 'जाँच', why: 'अम्बा क्यों', gallery: 'गैलरी', contact: 'संपर्क', call: 'कॉल करें', heroLabel: 'क्रिसमस विशेष · रोशन हो आपका सफ़र', heroTitle: 'कार सर्विस और रिपेयर', heroTitleAccent: 'अमरावती में।', heroText: 'अमरावती में कार गैराज ढूँढ़ रहे हैं? अम्बा मोटर्स, बडनेरा रोड पर कार सर्विसिंग, डायग्नोस्टिक्स, ब्रेक और एसी रिपेयर, व्हील अलाइनमेंट, डेंटिंग और पेंटिंग की सुविधा।', book: 'व्हाट्सऐप पर बुक करें', explore: 'सेवाएँ देखें', proof: 'भरोसे का', proofAccent: 'प्रमाण।', proofText: 'हर काम अनुभव, सावधानी से जाँच और पहली बार में सही काम करने की प्रतिबद्धता के साथ किया जाता है।', bookService: 'सर्विस बुक करें', ask: 'व्हाट्सऐप पूछें', vehicles: 'सर्विस की गई कारें', issues: 'हल की गई समस्याएँ', models: 'सर्विस किए गए मॉडल', years: 'वर्षों का अनुभव', what: 'हम क्या करते हैं', one: 'एक वर्कशॉप।', every: 'हर समाधान।', aboutLabel: 'संस्थापक से मिलिए', meet: 'अगली सर्विस के लिए मिलिए' },
+  mr: { services: 'सेवा', about: 'आमच्याबद्दल', diagnose: 'तपासणी', why: 'अम्बा का?', gallery: 'गॅलरी', contact: 'संपर्क', call: 'कॉल करा', heroLabel: 'ख्रिसमस विशेष · उजळू द्या तुमचा प्रवास', heroTitle: 'कार सर्व्हिस आणि रिपेअर', heroTitleAccent: 'अमरावतीमध्ये.', heroText: 'अमरावतीमध्ये कार गॅरेज शोधत आहात? अम्बा मोटर्स, बडनेरा रोड येथे कार सर्व्हिसिंग, डायग्नोस्टिक्स, ब्रेक व एसी रिपेअर, व्हील अलाइनमेंट, डेंटिंग आणि पेंटिंग.', book: 'व्हॉट्सॲपवर बुक करा', explore: 'सेवा पहा', proof: 'विश्वासाचा', proofAccent: 'पुरावा.', proofText: 'प्रत्येक काम अनुभव, काळजीपूर्वक तपासणी आणि पहिल्याच वेळी योग्य काम करण्याच्या वचनबद्धतेने केले जाते.', bookService: 'सेवा बुक करा', ask: 'व्हॉट्सॲप विचारा', vehicles: 'सर्व्हिस केलेल्या कार', issues: 'सोडवलेल्या समस्या', models: 'सर्व्हिस केलेले मॉडेल', years: 'वर्षांचा अनुभव', what: 'आम्ही काय करतो', one: 'एक वर्कशॉप.', every: 'प्रत्येक उपाय.', aboutLabel: 'संस्थापकाला भेटा', meet: 'पुढील सर्व्हिससाठी भेटा' },
 } as const
 const siteTranslations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
   hi: {
@@ -179,7 +182,7 @@ export default function Page() {
       setShowWelcome(false)
       return
     }
-    const timer = window.setTimeout(() => setShowWelcome(false), 2400)
+    const timer = window.setTimeout(() => setShowWelcome(false), 3800)
     return () => window.clearTimeout(timer)
   }, [])
 
@@ -367,15 +370,15 @@ export default function Page() {
 
   return (
     <Localized language={language}>
-    <DiwaliAtmosphere />
-    {showWelcome && <div className="welcome-splash" role="status" aria-label="Diwali greetings from Amba Motors">
-      <span className="diwali-splash-kicker">AMBA MOTORS · AMRAVATI</span>
-      <div className="diwali-splash-diyas" aria-hidden="true"><span className="diwali-diya"><i /></span><span className="diwali-diya"><i /></span><span className="diwali-diya"><i /></span></div>
-      <p className="welcome-kicker">Wishing you a bright, safe &amp; prosperous</p>
-      <h2>Happy <em>Diwali</em></h2>
-      <p className="welcome-blessing">May every road ahead shine a little brighter.</p>
-      <button className="diwali-splash-button" type="button" onClick={() => { celebrateDiwali(); setShowWelcome(false) }}>Celebrate with us <Sparkles size={16} /></button>
-      <button className="diwali-splash-skip" type="button" onClick={() => setShowWelcome(false)}>Skip</button>
+    <ChristmasAtmosphere />
+    {showWelcome && <div className="welcome-splash" role="status" aria-label="Christmas greetings from Amba Motors">
+      <span className="christmas-splash-kicker">AMBA MOTORS · AMRAVATI</span>
+      <div className="christmas-splash-icons" aria-hidden="true"><span className="christmas-santa">🎅</span><TreePine /><Gift /><Snowflake /></div>
+      <p className="welcome-kicker">Wishing you a merry Christmas &amp; a wonderful new year</p>
+      <h2>Merry <em>Christmas</em></h2>
+      <p className="welcome-blessing">May every journey bring a little more joy.</p>
+      <button className="christmas-splash-button" type="button" onClick={() => { celebrateChristmas(); setShowWelcome(false) }}>Share the Christmas cheer <Sparkles size={16} /></button>
+      <button className="christmas-splash-skip" type="button" onClick={() => setShowWelcome(false)}>Continue to site</button>
     </div>}
     <main>
       <CarDoctor />
@@ -395,24 +398,24 @@ export default function Page() {
 
       <section className="hero" id="top" onClick={event => {
         if (event.target instanceof Element && !event.target.closest('a, button, input, select, textarea, label')) {
-          celebrateDiwali(event.clientX, event.clientY)
+          celebrateChristmas(event.clientX, event.clientY)
         }
       }}>
         <div className="hero-copy reveal">
           <SectionLabel>{t.heroLabel}</SectionLabel>
           <h1>{t.heroTitle}<br /><em>{t.heroTitleAccent}</em></h1>
-          <p className="diwali-hero-greeting">Light Up Your Journey <span>This Diwali!</span></p>
-          <p className="diwali-supporting-copy">Celebrate the festival of lights with safe, reliable and professional automotive care from Amba Motors.</p>
+          <p className="christmas-hero-greeting">Make Every Journey <span>Merry &amp; Bright</span></p>
+          <p className="christmas-supporting-copy">Enjoy the season with safe, reliable and professional automotive care from Amba Motors.</p>
           <p className="hero-lede">{t.heroText}</p>
-          <button className="diwali-special-badge" type="button" onClick={() => celebrateDiwali()}><Sparkles size={14} /> DIWALI SPECIAL · AMBA MOTORS <Sparkles size={14} /></button>
+          <button className="christmas-special-badge" type="button" onClick={() => celebrateChristmas()}><Snowflake size={14} /> SEASON'S GREETINGS · AMBA MOTORS <Snowflake size={14} /></button>
           <div className="hero-actions"><a className="button button-red" href={whatsapp()} target="_blank" rel="noreferrer"><MessageCircle size={18} /> {t.book}</a><a className="text-link" href="#services">{t.explore} <ArrowRight size={16} /></a></div>
           <div className="hero-proof"><span><Star size={15} fill="currentColor" /> 4.6 Google rating</span><span><ShieldCheck size={15} /> All types of cars</span></div>
         </div>
         <div className="hero-image-wrap" aria-label="Amba Motors workshop, ready for every journey">
-          <Image className="hero-image" src={assets.exterior} alt="The Amba Motors workshop in Amravati, ready to care for your car this Diwali" fill priority sizes="(max-width: 800px) 100vw, 48vw" />
+          <Image className="hero-image" src={assets.exterior} alt="The Amba Motors workshop in Amravati, ready to care for your car" fill priority sizes="(max-width: 800px) 100vw, 48vw" />
           <div className="hero-image-shade" aria-hidden="true" />
-          <div className="diwali-diya diwali-diya-hero" aria-hidden="true"><i /></div>
-          <div className="image-caption"><span>शुभ दीपावली</span><span>Safe journeys, brighter beginnings</span></div>
+          <div className="christmas-tree christmas-tree-hero" aria-hidden="true"><TreePine size={32} /></div>
+          <div className="image-caption"><span>Merry Christmas</span><span>Safe journeys, brighter beginnings</span></div>
           <figure className="hero-workshop-card"><Image className="hero-workshop-image" src={assets.feature} alt="A technician providing careful vehicle service at Amba Motors" fill sizes="(max-width: 800px) 42vw, 20vw" /><span>CARE FOR EVERY JOURNEY<small>Professional service · Amravati</small></span></figure>
         </div>
       </section>
@@ -459,7 +462,7 @@ export default function Page() {
 
       <section className="map-section"><div className="map-card"><div className="map-grid"><MapPin size={42} /><div><SectionLabel>Find us in Amravati</SectionLabel><h2>Come by.<br /><span>We’re ready.</span></h2><p>WP2X+VHJ, No 1, Ram Vattika Hareeiali, Badnera Rd, Sharda Vihar, Amravati.</p><a className="button button-red" href={mapLink} target="_blank" rel="noreferrer">Open in Google Maps <ArrowRight size={17} /></a></div></div><div className="map-lines" aria-hidden="true"><span /><span /><span /><span /><div className="map-pin"><MapPin size={20} /></div></div></div></section>
 
-      <footer className="footer"><div className="diwali-footer-greeting"><button className="diwali-footer-diyas" type="button" onClick={() => celebrateDiwali()} aria-label="Light a diya and celebrate Diwali"><span className="diwali-diya"><i /></span><span className="diwali-diya"><i /></span><span className="diwali-diya"><i /></span></button><p>Wishing You a Bright, Safe &amp; Prosperous Diwali!</p><button type="button" onClick={() => celebrateDiwali()} aria-label="Celebrate Diwali with fireworks"><Sparkles size={16} /> Celebrate</button></div><div className="footer-top"><a href="#top" className="brand"><span className="brand-mark"><Wrench size={18} /></span><span><strong>AMBA</strong><small>MOTORS</small></span></a><p>Your car, our care.<br />Reliable service for every road ahead.</p><div className="socials"><a href="#contact" aria-label="Website"><Globe2 size={18} /></a><a href="#contact" aria-label="Location"><MapPin size={18} /></a><a href={whatsapp()} aria-label="WhatsApp"><MessageCircle size={18} /></a></div></div><div className="footer-bottom"><span>© 2026 Amba Motors</span><span>Amravati, Maharashtra</span><span>Built on trust.</span></div></footer>
+      <footer className="footer"><div className="christmas-footer-greeting"><button className="christmas-footer-icons" type="button" onClick={() => celebrateChristmas()} aria-label="Share Christmas cheer"><TreePine size={22} /><span>🎅</span><Gift size={20} /></button><p>Wishing You a Merry, Safe &amp; Joyful Christmas!</p><button type="button" onClick={() => celebrateChristmas()} aria-label="Celebrate Christmas"><Snowflake size={16} /> Celebrate</button></div><div className="footer-top"><a href="#top" className="brand"><span className="brand-mark"><Wrench size={18} /></span><span><strong>AMBA</strong><small>MOTORS</small></span></a><p>Your car, our care.<br />Reliable service for every road ahead.</p><div className="socials"><a href="#contact" aria-label="Website"><Globe2 size={18} /></a><a href="#contact" aria-label="Location"><MapPin size={18} /></a><a href={whatsapp()} aria-label="WhatsApp"><MessageCircle size={18} /></a></div></div><div className="footer-bottom"><span>© 2026 Amba Motors</span><span>Amravati, Maharashtra</span><span>Built on trust.</span></div></footer>
       <a className="floating-wa" href={whatsapp()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={23} /></a>
       <div className="mobile-actions"><a href={`tel:${phone}`}><Phone size={17} /> Call</a><a href={whatsapp()} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a></div>
 
